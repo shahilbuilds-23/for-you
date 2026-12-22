@@ -1,1 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="A small note." />
+  <title>For You</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: 'Georgia', serif;
+      background: #121212;
+      color: #f4f1ea;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+    }
+    header { text-align: center; max-width: 540px; margin-bottom: 2.5rem; }
+    header h1 { font-size: 1.9rem; font-weight: normal; letter-spacing: 0.5px; margin-bottom: 0.6rem; }
+    header p { font-family: system-ui, -apple-system, sans-serif; font-size: 0.95rem; color: #a8a29e; line-height: 1.5; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; width: 100%; max-width: 960px; }
+    .card { background: transparent; height: 240px; perspective: 1000px; cursor: pointer; }
+    .card-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.65s cubic-bezier(0.25, 0.8, 0.25, 1); transform-style: preserve-3d; }
+    .card.is-flipped .card-inner { transform: rotateY(180deg); }
+    .card-front, .card-back { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 14px; padding: 1.6rem; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid #2a2826; }
+    .card-front { background: #1c1b19; }
+    .card-front .num { font-family: system-ui, sans-serif; font-size: 0.75rem; letter-spacing: 2px; color: #78716c; margin-bottom: 0.8rem; }
+    .card-front h2 { font-size: 1.25rem; font-weight: normal; color: #f4f1ea; margin-bottom: 0.75rem; }
+    .card-front span { font-family: system-ui, sans-serif; font-size: 0.8rem; color: #8c857d; }
+    .card-back { background: #f4f1ea; color: #1c1b19; transform: rotateY(180deg); font-family: system-ui, -apple-system, sans-serif; font-size: 0.92rem; line-height: 1.55; }
+    footer { margin-top: 2.5rem; text-align: center; opacity: 0; transform: translateY(10px); transition: opacity 0.8s ease, transform 0.8s ease; max-width: 480px; }
+    footer.visible { opacity: 1; transform: translateY(0); }
+    footer p { font-size: 1.05rem; color: #e7e5e4; margin-bottom: 0.4rem; }
+    footer span { font-family: system-ui, sans-serif; font-size: 0.85rem; color: #78716c; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Things I should have said better.</h1>
+    <p>I didn't want to rush this into a quick text. Tap each card when you feel like reading it.</p>
+  </header>
 
+  <div class="grid">
+    <div class="card">
+      <div class="card-inner">
+        <div class="card-front"><div class="num">01</div><h2>What I did</h2><span>Tap to flip</span></div>
+        <div class="card-back">I messed up when I spoke without thinking and brushed off how you felt. That wasn't fair to you, and I own it completely.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-inner">
+        <div class="card-front"><div class="num">02</div><h2>What I didn't realize</h2><span>Tap to flip</span></div>
+        <div class="card-back">I didn't pause to see how much that actually hurt from your side. You deserved someone who listened instead of getting defensive.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-inner">
+        <div class="card-front"><div class="num">03</div><h2>What I actually mean</h2><span>Tap to flip</span></div>
+        <div class="card-back">I'm genuinely sorry. You mean a lot to me, and the last thing I ever want is to be the reason you feel unheard or upset.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-inner">
+        <div class="card-front"><div class="num">04</div><h2>What I'll change</h2><span>Tap to flip</span></div>
+        <div class="card-back">Next time something gets tense, I'm going to slow down, actually listen first, and talk things through properly instead of reacting.</div>
+      </div>
+    </div>
+  </div>
+
+  <footer id="closing">
+    <p>Take all the time you need. No pressure to reply right away.</p>
+    <span>— Sahil</span>
+  </footer>
+
+  <script>
+    const cards = document.querySelectorAll('.card');
+    const closing = document.getElementById('closing');
+    const flippedOnce = new Set();
+
+    cards.forEach((card, index) => {
+      card.addEventListener('click', () => {
+        card.classList.toggle('is-flipped');
+        flippedOnce.add(index);
+        if (flippedOnce.size === cards.length) {
+          closing.classList.add('visible');
+        }
+      });
+    });
+  </script>
+</body>
+</html>
