@@ -9,85 +9,142 @@
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       min-height: 100vh;
-      font-family: 'Georgia', serif;
+      font-family: system-ui, -apple-system, sans-serif;
       background: #121212;
       color: #f4f1ea;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      padding: 2rem 1rem;
+      padding: 1.5rem;
+      overflow: hidden;
     }
-    header { text-align: center; max-width: 540px; margin-bottom: 2.5rem; }
-    header h1 { font-size: 1.9rem; font-weight: normal; letter-spacing: 0.5px; margin-bottom: 0.6rem; }
-    header p { font-family: system-ui, -apple-system, sans-serif; font-size: 0.95rem; color: #a8a29e; line-height: 1.5; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1.25rem; width: 100%; max-width: 960px; }
-    .card { background: transparent; height: 240px; perspective: 1000px; cursor: pointer; }
-    .card-inner { position: relative; width: 100%; height: 100%; text-align: center; transition: transform 0.65s cubic-bezier(0.25, 0.8, 0.25, 1); transform-style: preserve-3d; }
-    .card.is-flipped .card-inner { transform: rotateY(180deg); }
-    .card-front, .card-back { position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; border-radius: 14px; padding: 1.6rem; display: flex; flex-direction: column; align-items: center; justify-content: center; border: 1px solid #2a2826; }
-    .card-front { background: #1c1b19; }
-    .card-front .num { font-family: system-ui, sans-serif; font-size: 0.75rem; letter-spacing: 2px; color: #78716c; margin-bottom: 0.8rem; }
-    .card-front h2 { font-size: 1.25rem; font-weight: normal; color: #f4f1ea; margin-bottom: 0.75rem; }
-    .card-front span { font-family: system-ui, sans-serif; font-size: 0.8rem; color: #8c857d; }
-    .card-back { background: #f4f1ea; color: #1c1b19; transform: rotateY(180deg); font-family: system-ui, -apple-system, sans-serif; font-size: 0.92rem; line-height: 1.55; }
-    footer { margin-top: 2.5rem; text-align: center; opacity: 0; transform: translateY(10px); transition: opacity 0.8s ease, transform 0.8s ease; max-width: 480px; }
-    footer.visible { opacity: 1; transform: translateY(0); }
-    footer p { font-size: 1.05rem; color: #e7e5e4; margin-bottom: 0.4rem; }
-    footer span { font-family: system-ui, sans-serif; font-size: 0.85rem; color: #78716c; }
+    .card {
+      position: relative;
+      width: 100%;
+      max-width: 460px;
+      background: #1c1b19;
+      border: 1px solid #2e2b28;
+      border-radius: 18px;
+      padding: 2.2rem 1.8rem;
+      text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    h1 {
+      font-family: 'Georgia', serif;
+      font-size: 1.85rem;
+      font-weight: normal;
+      margin-bottom: 0.65rem;
+    }
+    p {
+      color: #b5aea6;
+      font-size: 0.98rem;
+      line-height: 1.55;
+      margin-bottom: 1.8rem;
+    }
+    .actions {
+      position: relative;
+      min-height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.9rem;
+      flex-wrap: wrap;
+    }
+    button {
+      border: none;
+      border-radius: 999px;
+      padding: 0.85rem 1.5rem;
+      font-size: 0.98rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    #talkBtn {
+      background: #f4f1ea;
+      color: #121212;
+    }
+    #talkBtn:hover { transform: scale(1.04); }
+    #madBtn {
+      background: #2b2825;
+      color: #e7e5e4;
+      border: 1px solid #44403c;
+      position: relative;
+    }
+    .note {
+      display: none;
+      margin-top: 1.4rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid #2e2b28;
+      color: #f4f1ea;
+      line-height: 1.6;
+    }
+    .note.show { display: block; }
+    .sig {
+      display: block;
+      margin-top: 0.7rem;
+      color: #9c958d;
+      font-size: 0.88rem;
+    }
   </style>
 </head>
 <body>
-  <header>
-    <h1>Things I should have said better.</h1>
-    <p>I didn't want to rush this into a quick text. Tap each card when you feel like reading it.</p>
-  </header>
+  <main class="card">
+    <h1>Are you still mad?</h1>
+    <p id="subtext">I'm really sorry for earlier. Can we talk properly?</p>
 
-  <div class="grid">
-    <div class="card">
-      <div class="card-inner">
-        <div class="card-front"><div class="num">01</div><h2>What I did</h2><span>Tap to flip</span></div>
-        <div class="card-back">I messed up when I spoke without thinking and brushed off how you felt. That wasn't fair to you, and I own it completely.</div>
-      </div>
+    <div class="actions" id="arena">
+      <button id="talkBtn" type="button">Okay, let's talk</button>
+      <button id="madBtn" type="button">Still mad</button>
     </div>
-    <div class="card">
-      <div class="card-inner">
-        <div class="card-front"><div class="num">02</div><h2>What I didn't realize</h2><span>Tap to flip</span></div>
-        <div class="card-back">I didn't pause to see how much that actually hurt from your side. You deserved someone who listened instead of getting defensive.</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-inner">
-        <div class="card-front"><div class="num">03</div><h2>What I actually mean</h2><span>Tap to flip</span></div>
-        <div class="card-back">I'm genuinely sorry. You mean a lot to me, and the last thing I ever want is to be the reason you feel unheard or upset.</div>
-      </div>
-    </div>
-    <div class="card">
-      <div class="card-inner">
-        <div class="card-front"><div class="num">04</div><h2>What I'll change</h2><span>Tap to flip</span></div>
-        <div class="card-back">Next time something gets tense, I'm going to slow down, actually listen first, and talk things through properly instead of reacting.</div>
-      </div>
-    </div>
-  </div>
 
-  <footer id="closing">
-    <p>Take all the time you need. No pressure to reply right away.</p>
-    <span>— Sahil</span>
-  </footer>
+    <div class="note" id="note">
+      I didn't mean to upset you, and I'm genuinely sorry. Whenever you're ready, I'm here.
+      <span class="sig">— Sahil</span>
+    </div>
+  </main>
 
   <script>
-    const cards = document.querySelectorAll('.card');
-    const closing = document.getElementById('closing');
-    const flippedOnce = new Set();
+    const arena = document.getElementById('arena');
+    const madBtn = document.getElementById('madBtn');
+    const talkBtn = document.getElementById('talkBtn');
+    const subtext = document.getElementById('subtext');
+    const note = document.getElementById('note');
 
-    cards.forEach((card, index) => {
-      card.addEventListener('click', () => {
-        card.classList.toggle('is-flipped');
-        flippedOnce.add(index);
-        if (flippedOnce.size === cards.length) {
-          closing.classList.add('visible');
-        }
-      });
+    let dodges = 0;
+    let talkScale = 1;
+
+    function dodgeButton() {
+      dodges += 1;
+      const arenaRect = arena.getBoundingClientRect();
+      const btnRect = madBtn.getBoundingClientRect();
+
+      const maxX = Math.max(0, arenaRect.width - btnRect.width);
+      const maxY = Math.max(0, arenaRect.height - btnRect.height);
+
+      const x = Math.random() * maxX;
+      const y = Math.random() * maxY;
+
+      madBtn.style.position = 'absolute';
+      madBtn.style.left = `${x}px`;
+      madBtn.style.top = `${y}px`;
+
+      talkScale = Math.min(1.35, talkScale + 0.06);
+      talkBtn.style.transform = `scale(${talkScale})`;
+
+      if (dodges === 2) subtext.textContent = 'Okay, fair... still really sorry.';
+      if (dodges === 5) subtext.textContent = 'That button refuses to cooperate.';
+    }
+
+    madBtn.addEventListener('mouseenter', dodgeButton);
+    madBtn.addEventListener('pointerdown', (e) => {
+      e.preventDefault();
+      dodgeButton();
+    });
+
+    talkBtn.addEventListener('click', () => {
+      arena.style.display = 'none';
+      subtext.textContent = 'Thank you for giving me a chance to make it right.';
+      note.classList.add('show');
     });
   </script>
 </body>
