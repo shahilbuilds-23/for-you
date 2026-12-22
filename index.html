@@ -42,7 +42,7 @@
     }
     h1 {
       font-family: Georgia, serif;
-      font-size: 1.85rem;
+      font-size: 1.82rem;
       font-weight: normal;
       margin-bottom: 0.65rem;
     }
@@ -90,26 +90,37 @@
       line-height: 1.6;
     }
     .note.show { display: block; }
-    .glow-heart {
-      display: inline-block;
-      font-size: 2rem;
-      line-height: 1;
-      margin-bottom: 0.65rem;
-      color: #ff4d6d;
-      text-shadow:
-        0 0 8px rgba(255, 77, 109, 0.95),
-        0 0 20px rgba(255, 77, 109, 0.75),
-        0 0 38px rgba(255, 29, 72, 0.55);
-      animation: heartPulse 1.6s ease-in-out infinite;
+    .glow-heart-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      margin: 0.2rem auto 1rem;
+      padding: 0.6rem 0;
     }
-    @keyframes heartPulse {
+    .glow-heart {
+      width: 96px;
+      height: 96px;
+      fill: #ff1e38;
+      filter:
+        drop-shadow(0 0 10px #ff1e38)
+        drop-shadow(0 0 24px rgba(255, 20, 48, 0.95))
+        drop-shadow(0 0 52px rgba(255, 0, 38, 0.85));
+      animation: bigRedPulse 1.55s ease-in-out infinite;
+    }
+    @keyframes bigRedPulse {
       0%, 100% {
         transform: scale(1);
-        filter: drop-shadow(0 0 10px rgba(255, 77, 109, 0.85));
+        filter:
+          drop-shadow(0 0 10px #ff1e38)
+          drop-shadow(0 0 24px rgba(255, 20, 48, 0.95))
+          drop-shadow(0 0 48px rgba(255, 0, 38, 0.8));
       }
       50% {
-        transform: scale(1.16);
-        filter: drop-shadow(0 0 22px rgba(255, 77, 109, 1));
+        transform: scale(1.14);
+        filter:
+          drop-shadow(0 0 16px #ff3b52)
+          drop-shadow(0 0 36px rgba(255, 20, 48, 1))
+          drop-shadow(0 0 72px rgba(255, 0, 38, 0.95));
       }
     }
     .sig {
@@ -122,18 +133,22 @@
 </head>
 <body>
   <main class="card">
-    <div class="badge">ETA: next fiscal quarter</div>
-    <h1>Still mad I replied late?</h1>
-    <p id="subtext">I didn't ghost you—my Wi-Fi just needed emotional support. Also I coded a whole site instead of answering in three seconds.</p>
+    <div class="badge">Incident Report: Mis-Send</div>
+    <h1>Wrong post, wrong night.</h1>
+    <p id="subtext">Turns out you weren't even mad about the late reply—I accidentally sent that "if I don't talk, we don't talk" post and built a whole defense site for the wrong crime.</p>
 
     <div class="actions" id="arena">
-      <button id="talkBtn" type="button">Okay, we're cool</button>
+      <button id="talkBtn" type="button">Truce??</button>
       <button id="madBtn" type="button">Still mad</button>
     </div>
 
     <div class="note" id="note">
-      <div class="glow-heart" aria-hidden="true">&#9829;</div>
-      <div>Congrats, you unlocked fast replies. (Offer expires in 4 minutes.)</div>
+      <div class="glow-heart-wrap" aria-hidden="true">
+        <svg class="glow-heart" viewBox="0 0 24 24">
+          <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+        </svg>
+      </div>
+      <div>Zero desire to stop talking. Go to sleep—we'll square it up tomorrow.</div>
       <div id="dodgeCount" style="margin-top: 0.7rem; font-size: 0.88rem; color: #b5aea6;"></div>
       <span class="sig">&mdash; Sahil</span>
     </div>
@@ -154,11 +169,11 @@
       var DODGE_COOLDOWN_MS = 650;
 
       var lines = [
-        'Whoa, instant reflexes. Wish you had that energy for my last text.',
-        'Running from the button is still faster than my usual reply time.',
-        'Careful, if you chase it too long I might send a voice note.',
-        'Okay fine, I am officially on probation with my notifications.',
-        'Button has retired. Truce is legally binding now.'
+        'For the record, my thumbs have terrible judgment—not my actual opinion.',
+        'I already apologized for the late text. Now I am taking notes on my share button.',
+        'Chasing the button is fun, but I still want us talking tomorrow.',
+        'My Wi-Fi and my fingers both need supervision.',
+        'Button is tapped out. You win the night.'
       ];
 
       function dodgeButton() {
@@ -191,7 +206,7 @@
 
       talkBtn.addEventListener('click', function () {
         arena.style.display = 'none';
-        subtext.textContent = 'Miracles really do happen.';
+        subtext.textContent = 'Official retraction filed.';
         dodgeCount.textContent = 'Attempted "Still mad" clicks: ' + dodges;
         note.classList.add('show');
       });
@@ -199,4 +214,5 @@
   </script>
 </body>
 </html>
+
 
