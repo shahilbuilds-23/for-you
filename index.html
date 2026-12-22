@@ -55,7 +55,7 @@
     }
     .actions {
       position: relative;
-      min-height: 120px;
+      min-height: 130px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -69,7 +69,7 @@
       font-size: 0.98rem;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.2s ease, background 0.2s ease;
+      transition: transform 0.2s ease, background 0.2s ease, left 0.22s ease, top 0.22s ease;
     }
     #talkBtn {
       background: #f4f1ea;
@@ -91,6 +91,28 @@
       line-height: 1.6;
     }
     .note.show { display: block; }
+    .glow-heart {
+      display: inline-block;
+      font-size: 2rem;
+      line-height: 1;
+      margin-bottom: 0.65rem;
+      color: #ff4d6d;
+      text-shadow:
+        0 0 8px rgba(255, 77, 109, 0.95),
+        0 0 20px rgba(255, 77, 109, 0.75),
+        0 0 38px rgba(255, 29, 72, 0.55);
+      animation: heartPulse 1.6s ease-in-out infinite;
+    }
+    @keyframes heartPulse {
+      0%, 100% {
+        transform: scale(1);
+        filter: drop-shadow(0 0 10px rgba(255, 77, 109, 0.85));
+      }
+      50% {
+        transform: scale(1.16);
+        filter: drop-shadow(0 0 22px rgba(255, 77, 109, 1));
+      }
+    }
     .sig {
       display: block;
       margin-top: 0.7rem;
@@ -106,12 +128,13 @@
     <p id="subtext">I didn't ghost you—my Wi-Fi just needed emotional support. Also I coded a whole site instead of answering in three seconds.</p>
 
     <div class="actions" id="arena">
-      <button id="talkBtn" type="button">Fine, </button>
+      <button id="talkBtn" type="button">Fine, truce</button>
       <button id="madBtn" type="button">Still mad</button>
     </div>
 
     <div class="note" id="note">
-      Congrats, you unlocked fast replies. (Offer expires in 4 minutes.)
+      <div class="glow-heart" aria-hidden="true">♥</div>
+      <div>Congrats, you unlocked fast replies. (Offer expires in 4 minutes.)</div>
       <span class="sig">— Sahil</span>
     </div>
   </main>
@@ -125,6 +148,8 @@
 
     let dodges = 0;
     let talkScale = 1;
+    let lastDodgeAt = 0;
+    const DODGE_COOLDOWN_MS = 650;
 
     const lines = [
       'Whoa, instant reflexes. Wish you had that energy for my last text.',
@@ -135,37 +160,8 @@
     ];
 
     function dodgeButton() {
-      const arenaRect = arena.getBoundingClientRect();
-      const btnRect = madBtn.getBoundingClientRect();
-
-      const maxX = Math.max(0, arenaRect.width - btnRect.width);
-      const maxY = Math.max(0, arenaRect.height - btnRect.height);
-
-      const x = Math.random() * maxX;
-      const y = Math.random() * maxY;
-
-      madBtn.style.position = 'absolute';
-      madBtn.style.left = `${x}px`;
-      madBtn.style.top = `${y}px`;
-
-      talkScale = Math.min(1.4, talkScale + 0.07);
-      talkBtn.style.transform = `scale(${talkScale})`;
-
-      subtext.textContent = lines[Math.min(dodges, lines.length - 1)];
-      dodges += 1;
-    }
-
-    madBtn.addEventListener('mouseenter', dodgeButton);
-    madBtn.addEventListener('pointerdown', (e) => {
-      e.preventDefault();
-      dodgeButton();
-    });
-
-    talkBtn.addEventListener('click', () => {
-      arena.style.display = 'none';
-      subtext.textContent = 'Miracles really do happen.';
-      note.classList.add('show');
-    });
-  </script>
-</body>
-</html>
+      const now = Date.now();
+      if (now - lastDodgeAt < DODGE_COOLDOWN_MS) return;
+      lastDodgeAt = now;
+ 
+   
