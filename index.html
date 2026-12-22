@@ -3,7 +3,6 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="A small note." />
   <title>For You</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -42,7 +41,7 @@
       margin-bottom: 0.9rem;
     }
     h1 {
-      font-family: 'Georgia', serif;
+      font-family: Georgia, serif;
       font-size: 1.85rem;
       font-weight: normal;
       margin-bottom: 0.65rem;
@@ -55,7 +54,7 @@
     }
     .actions {
       position: relative;
-      min-height: 130px;
+      min-height: 140px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -69,18 +68,18 @@
       font-size: 0.98rem;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.2s ease, background 0.2s ease, left 0.22s ease, top 0.22s ease;
+      transition: transform 0.2s ease, left 0.22s ease, top 0.22s ease;
     }
     #talkBtn {
       background: #f4f1ea;
       color: #121212;
+      z-index: 2;
     }
-    #talkBtn:hover { transform: scale(1.04); }
     #madBtn {
       background: #2b2825;
       color: #e7e5e4;
       border: 1px solid #44403c;
-      position: relative;
+      z-index: 3;
     }
     .note {
       display: none;
@@ -128,38 +127,76 @@
     <p id="subtext">I didn't ghost you—my Wi-Fi just needed emotional support. Also I coded a whole site instead of answering in three seconds.</p>
 
     <div class="actions" id="arena">
-      <button id="talkBtn" type="button">Fine, truce</button>
+      <button id="talkBtn" type="button">Okay, we're cool</button>
       <button id="madBtn" type="button">Still mad</button>
     </div>
 
     <div class="note" id="note">
-      <div class="glow-heart" aria-hidden="true">♥</div>
+      <div class="glow-heart" aria-hidden="true">&#9829;</div>
       <div>Congrats, you unlocked fast replies. (Offer expires in 4 minutes.)</div>
-      <span class="sig">— Sahil</span>
+      <div id="dodgeCount" style="margin-top: 0.7rem; font-size: 0.88rem; color: #b5aea6;"></div>
+      <span class="sig">&mdash; Sahil</span>
     </div>
   </main>
 
   <script>
-    const arena = document.getElementById('arena');
-    const madBtn = document.getElementById('madBtn');
-    const talkBtn = document.getElementById('talkBtn');
-    const subtext = document.getElementById('subtext');
-    const note = document.getElementById('note');
+    (function () {
+      var arena = document.getElementById('arena');
+      var madBtn = document.getElementById('madBtn');
+      var talkBtn = document.getElementById('talkBtn');
+      var subtext = document.getElementById('subtext');
+      var note = document.getElementById('note');
+      var dodgeCount = document.getElementById('dodgeCount');
 
-    let dodges = 0;
-    let talkScale = 1;
-    let lastDodgeAt = 0;
-    const DODGE_COOLDOWN_MS = 650;
+      var dodges = 0;
+      var talkScale = 1;
+      var lastDodgeAt = 0;
+      var DODGE_COOLDOWN_MS = 650;
 
-    const lines = [
-      'Whoa, instant reflexes. Wish you had that energy for my last text.',
-      'Running from the button is still faster than my usual reply time.',
-      'Careful, if you chase it too long I might send a voice note.',
-      'Okay fine, I am officially on probation with my notifications.',
-      'Button has retired. Truce is legally binding now.'
-    ];
+      var lines = [
+        'Whoa, instant reflexes. Wish you had that energy for my last text.',
+        'Running from the button is still faster than my usual reply time.',
+        'Careful, if you chase it too long I might send a voice note.',
+        'Okay fine, I am officially on probation with my notifications.',
+        'Button has retired. Truce is legally binding now.'
+      ];
 
-    function dodgeButton() {
-      const now = Date.now();
-      if (now - lastDodgeAt < DODGE_COOLDOWN_MS) return;
-      lastDodgeAt = now;
+      function dodgeButton() {
+        var now = Date.now();
+        if (now - lastDodgeAt < DODGE_COOLDOWN_MS) return;
+        lastDodgeAt = now;
+
+        var maxX = Math.max(0, arena.clientWidth - madBtn.offsetWidth);
+        var maxY = Math.max(0, arena.clientHeight - madBtn.offsetHeight);
+
+        var x = Math.random() * maxX;
+        var y = Math.random() * maxY;
+
+        madBtn.style.position = 'absolute';
+        madBtn.style.left = x + 'px';
+        madBtn.style.top = y + 'px';
+
+        talkScale = Math.min(1.35, talkScale + 0.06);
+        talkBtn.style.transform = 'scale(' + talkScale + ')';
+
+        subtext.textContent = lines[Math.min(dodges, lines.length - 1)];
+        dodges += 1;
+      }
+
+      madBtn.addEventListener('mouseenter', dodgeButton);
+      madBtn.addEventListener('click', function (e) {
+        e.preventDefault();
+        dodgeButton();
+      });
+
+      talkBtn.addEventListener('click', function () {
+        arena.style.display = 'none';
+        subtext.textContent = 'Miracles really do happen.';
+        dodgeCount.textContent = 'Attempted "Still mad" clicks: ' + dodges;
+        note.classList.add('show');
+      });
+    })();
+  </script>
+</body>
+</html>
+
